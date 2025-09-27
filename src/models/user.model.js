@@ -1,0 +1,45 @@
+import { randomUUID } from "crypto";
+
+let users = [
+    {id: randomUUID(), name: "Francisco", email: "fmiranda@a.com", active: true, age: 24},
+    {id: randomUUID(), name: "Ana", email: "aortega@a.com", active: true, age: 18},
+    {id: '1', name: "pepito", email: "pepito@a.com", active: true, age: 1},
+];
+
+export const findAll = () => {
+    return users;
+}
+
+export const findById = (id) => {
+    return users.find(u => u.id === id) || null;
+}
+
+export const addUser = (item) => {
+    const user = {
+        id: randomUUID(),
+        name: item.name, //required
+        email: item.email, //required
+        age: item.age, // required
+        active: true
+    };
+
+    users.push(user);
+    return user;
+}
+
+export const updateUser = (id, data) => {
+    const index = users.findIndex(e => e.id === id );
+
+    if (index === -1) return null;
+
+    users[index] = {
+        ...users[index],
+        name: typeof data.name === "undefined" ? users[index].name : data.name,
+        email: typeof data.email === "undefined" ? users[index].email : data.email,
+        age: typeof data.age === "undefined" ? users[index].age : Number(data.age),
+        active: typeof data.active === "undefined" ? users[index].active : Boolean(data.active)
+    }
+
+    return users[index];
+
+}
