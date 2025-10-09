@@ -3,7 +3,7 @@ import { ValidationError } from '../utils/errors.js';
 import { validateUser } from '../utils/validations.js';
 
 export const getAllUsers = (req, res) => {
-    const data = model.findAll();
+    const data = model.filterUser(req.query);
     res.status(200).json(data);
 }
 

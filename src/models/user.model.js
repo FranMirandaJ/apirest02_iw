@@ -17,14 +17,36 @@ export const findById = (id) => {
 export const addUser = (item) => {
     const user = {
         id: randomUUID(),
-        name: item.name, //required
-        email: item.email, //required
-        age: item.age, // required
+        name: item.name, 
+        email: item.email, 
+        age: item.age, 
         active: true
     };
 
     users.push(user);
     return user;
+}
+
+export const filterUser = (filter = {}) => {
+    let result = users;
+
+    if(filter.name){
+        const q = String(filter.name).toLocaleLowerCase();
+        result = result.filter(item => item.name.toLowerCase().includes(q));
+    }
+    if(filter.email){
+        const q = String(filter.email).toLocaleLowerCase();
+        result = result.filter(item => item.email.toLowerCase().includes(q));
+    }
+    if(filter.age){
+        const q = Number(filter.age);
+        result = result.filter(item => item.age === q);
+    }
+    if (typeof filter.active !== "undefined") {
+        const q = filter.active === 'true' ? true : false;
+        result = result.filter(item => item.active === q);
+    }
+    return result;
 }
 
 export const updateUser = (id, data) => {
